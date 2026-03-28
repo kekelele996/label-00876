@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: gf-order-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: gf_order_system
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+      LANG: C.UTF-8
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+      - --skip-character-set-client-handshake
+    networks:
+      - gf-order-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gf-order-backend
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: gf_order_system
+      DB_USERNAME: root
+      DB_PASSWORD: root123456
+    networks:
+      - gf-order-network
+
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: gf-order-admin
+    restart: always
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - gf-order-network
+
+  frontend-girlfriend:
+    build:
+      context: ./frontend-girlfriend
+      dockerfile: Dockerfile
+    container_name: gf-order-girlfriend
+    restart: always
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    networks:
+      - gf-order-network
+
+  frontend-guest:
+    build:
+      context: ./frontend-guest
+      dockerfile: Dockerfile
+    container_name: gf-order-guest
+    restart: always
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+    networks:
+      - gf-order-network
+
+networks:
+  gf-order-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

@@ -1,0 +1,285 @@
+@use "sass:color";
+
+// 主题色变量
+$primary-color: #FF6B9D;
+$primary-light: #FFB6C1;
+$primary-dark: #FF4081;
+$success-color: #67C23A;
+$warning-color: #E6A23C;
+$danger-color: #F56C6C;
+$info-color: #909399;
+$bg-color: #FFF5F8;
+$card-bg: #FFFFFF;
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$border-color: #FFCDD2;
+
+// 覆盖 Element Plus 主题色
+:root {
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{color.adjust($primary-color, $lightness: 10%)};
+  --el-color-primary-light-5: #{color.adjust($primary-color, $lightness: 20%)};
+  --el-color-primary-light-7: #{color.adjust($primary-color, $lightness: 30%)};
+  --el-color-primary-light-8: #{color.adjust($primary-color, $lightness: 35%)};
+  --el-color-primary-light-9: #{color.adjust($primary-color, $lightness: 40%)};
+  --el-color-primary-dark-2: #{color.adjust($primary-color, $lightness: -10%)};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $bg-color;
+  color: $text-primary;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+// 通用样式
+.page-container {
+  padding: 24px;
+  min-height: calc(100vh - 60px);
+}
+
+.card {
+  background: $card-bg;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(255, 107, 157, 0.1);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $border-color;
+}
+
+// 表格样式
+.el-table {
+  width: 100% !important;
+  border-radius: 8px;
+  overflow: hidden;
+  
+  th.el-table__cell {
+    background-color: #FFF0F3 !important;
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+// 确保表格容器占满宽度
+.card {
+  .el-table {
+    width: 100% !important;
+  }
+}
+
+// 按钮样式
+.el-button--primary {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+  }
+}
+
+// 链接按钮样式优化（编辑、删除等操作按钮）
+.el-button.is-link {
+  &:hover:not(.is-disabled) {
+    opacity: 1 !important;
+    text-decoration: underline;
+  }
+  
+  // 主要链接按钮（编辑按钮）
+  &.el-button--primary {
+    &:hover:not(.is-disabled) {
+      color: $primary-dark !important;
+      background-color: rgba(255, 107, 157, 0.1) !important;
+    }
+  }
+  
+  // 危险链接按钮（删除按钮）
+  &.el-button--danger {
+    &:hover:not(.is-disabled) {
+      color: #F56C6C !important;
+      background-color: rgba(245, 108, 108, 0.1) !important;
+    }
+  }
+  
+  // 警告链接按钮
+  &.el-button--warning {
+    &:hover:not(.is-disabled) {
+      color: #E6A23C !important;
+      background-color: rgba(230, 162, 60, 0.1) !important;
+    }
+  }
+  
+  // 成功链接按钮
+  &.el-button--success {
+    &:hover:not(.is-disabled) {
+      color: #67C23A !important;
+      background-color: rgba(103, 194, 58, 0.1) !important;
+    }
+  }
+  
+  // 信息链接按钮
+  &.el-button--info {
+    &:hover:not(.is-disabled) {
+      color: #909399 !important;
+      background-color: rgba(144, 147, 153, 0.1) !important;
+    }
+  }
+}
+
+// 表格操作列：布局 + hover 跳动效果与编辑按钮一致
+.action-column {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  
+  .el-button.is-link:hover:not(.is-disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+  }
+}
+
+// 默认按钮样式（如重置按钮）
+.el-button--default {
+  border: 1px solid #dcdfe6;
+  background-color: #ffffff;
+  color: $text-regular;
+  
+  &:hover {
+    color: $primary-color;
+    border-color: $primary-light;
+    background-color: #fff5f8;
+  }
+}
+
+// 分页样式
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+// 搜索表单
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  .el-form-item {
+    margin-bottom: 0;
+  }
+  
+  .el-select {
+    width: 180px;
+  }
+  
+  .el-input {
+    width: 200px;
+  }
+}
+
+// 操作按钮组
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+// 状态标签
+.status-tag {
+  &.success {
+    background-color: #e1f3d8;
+    color: #67C23A;
+  }
+  &.warning {
+    background-color: #fdf6ec;
+    color: #E6A23C;
+  }
+  &.danger {
+    background-color: #fef0f0;
+    color: #F56C6C;
+  }
+  &.info {
+    background-color: #f4f4f5;
+    color: #909399;
+  }
+}
+
+// 图片预览
+.image-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid $border-color;
+}
+
+// 弹窗表单
+.dialog-form {
+  .el-form-item {
+    margin-bottom: 20px;
+  }
+  
+  .el-select {
+    width: 100%;
+  }
+}
+
+// 评分星星
+.rating-stars {
+  color: #FFD700;
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: $text-secondary;
+  
+  .el-icon {
+    font-size: 48px;
+    color: $border-color;
+    margin-bottom: 16px;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  color: white;
+  border-radius: 12px;
+  padding: 24px;
+  
+  .stat-title {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+  
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+  }
+  
+  .stat-icon {
+    font-size: 48px;
+    opacity: 0.3;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
